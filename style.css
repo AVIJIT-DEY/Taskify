@@ -1,0 +1,254 @@
+/* General reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0fff4; /* light green background */
+  color: #2f855a; /* dark green text */
+}
+
+/* Header */
+.header {
+  background-color: #38a169; /* medium green */
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  color: white;
+}
+
+.logo i {
+  margin-right: 10px;
+  font-size: 1.8rem;
+}
+
+/* Main content (shared for index & tasks page) */
+.main {
+  text-align: center;
+  margin-top: 80px;
+}
+
+.main h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.main p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+/* Buttons */
+.start-btn,
+.add-btn {
+  background-color: #38a169;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  text-decoration: none; /* for <a> links */
+  display: inline-block;
+}
+
+.start-btn:hover,
+.add-btn:hover {
+  background-color: #2f855a;
+  transform: scale(1.05);
+}
+
+.add-btn {
+  border-radius: 50%;
+  padding: 15px;
+  font-size: 1.5rem;
+}
+
+/* Task Form */
+.task-form {
+  margin: 20px auto;
+  padding: 20px;
+  background: #ffffff;
+  border: 2px solid #38a169;
+  border-radius: 12px;
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.task-form input,
+.task-form textarea {
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 1px solid #c6f6d5;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.task-form input:focus,
+.task-form textarea:focus {
+  border-color: #38a169;
+  outline: none;
+  box-shadow: 0 0 6px rgba(56,161,105,0.5);
+}
+
+.task-form textarea {
+  resize: none;
+  height: 80px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.save-btn, .cancel-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.save-btn {
+  background-color: #38a169;
+  color: white;
+}
+
+.save-btn:hover {
+  background-color: #2f855a;
+  transform: scale(1.05);
+}
+
+.cancel-btn {
+  background-color: #e53e3e;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background-color: #c53030;
+  transform: scale(1.05);
+}
+
+/* Task List */
+.task-list {
+  list-style: none;
+  margin-top: 25px;
+  padding: 0;
+}
+
+.task-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #f0fff4;
+  border: 1px solid #38a169;
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+  animation: slideUp 0.3s ease-in-out;
+}
+
+.task-heading {
+  font-weight: bold;
+  color: #2f855a;
+  flex: 1;
+}
+
+.task-details {
+  flex: 2;
+  color: #4a5568;
+  margin-left: 15px;
+  font-size: 0.95rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.95);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+@keyframes slideUp {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.hidden {
+  display: none;
+}
+/* --- Task Action Buttons --- */
+.task-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.complete-btn, .delete-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.complete-btn {
+  background-color: #3182ce; /* blue */
+  color: white;
+}
+
+.complete-btn:hover {
+  background-color: #2b6cb0;
+  transform: scale(1.05);
+}
+
+.delete-btn {
+  background-color: #e53e3e; /* red */
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #c53030;
+  transform: scale(1.05);
+}
+
+/* --- Completed Task Theme --- */
+.completed-task {
+  background: #ebf8ff; /* light blue */
+  border: 1px solid #3182ce;
+  color: #2b6cb0;
+}
+
+.completed-task .task-heading::before {
+  content: "✅ ";
+  color: #3182ce;
+  font-weight: bold;
+}
+
+/* --- Deleted Task Theme --- */
+.deleted-task {
+  background: #fff5f5; /* light red */
+  border: 1px solid #e53e3e;
+  color: #c53030;
+}
+
+.deleted-task .task-heading::before {
+  content: "❌ ";
+  color: #e53e3e;
+  font-weight: bold;
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taskify - Tasks</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <i class="fas fa-sticky-note"></i>
+      <span>Taskify</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <h1>Your To‑Do List</h1>
+    <button id="addTaskBtn" class="add-btn"><i class="fas fa-plus"></i></button>
+
+    <!-- Task Form (hidden initially) -->
+    <div id="taskForm" class="task-form hidden">
+      <input type="text" id="taskHeading" placeholder="Task Heading">
+      <textarea id="taskDetails" placeholder="Task Details"></textarea>
+      <div class="form-actions">
+        <button id="saveTask" class="save-btn">Save</button>
+        <button id="cancelTask" class="cancel-btn">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Task List -->
+    <ul id="taskList" class="task-list"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
